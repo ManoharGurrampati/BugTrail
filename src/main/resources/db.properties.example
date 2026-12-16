@@ -1,0 +1,3 @@
+db.url = jdbc:mysql://localhost:3306/<databaseName>
+db.username = <USERNAME>
+db.password = <PASSWORD>
