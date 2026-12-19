@@ -7,7 +7,7 @@
 --
 -- NOTE: column names below are assumed. Check them against schema.sql first.
 
-INSERT IGNORE INTO users (username, full_name, mail_id, password, role) VALUES
+INSERT IGNORE INTO users (username, fullname, mail_id, password, role) VALUES
 ('devAdmin',  'Dev Admin',   'admin@bugtrail.dev',      '$2a$10$lvzZman1CAMaKtnvvCQz..VmWFiA3yIIpYMLmnXf1FulNm9i77nay', 'ADMIN'),
 ('devManager','Dev Manager',     'manager@bugtrail.dev',     '$2a$10$lvzZman1CAMaKtnvvCQz..VmWFiA3yIIpYMLmnXf1FulNm9i77nay', 'MANAGER'),
 ('devDev',    'Dev Developer',   'developer@bugtrail.dev',   '$2a$10$lvzZman1CAMaKtnvvCQz..VmWFiA3yIIpYMLmnXf1FulNm9i77nay', 'DEVELOPER'),
