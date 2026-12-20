@@ -12,7 +12,7 @@ import com.bugtrail.util.DBConnection;
 public class UserDAO {
 
 //	Retrive the record with username.
-	public static User findByUsername(String searchUsername) throws SQLException {
+	public static User findByUsername(String searchUsername) throws SQLException, ClassNotFoundException {
 
 		String query = "Select username, fullname, mail_id, password, role from users where username = ? ";
 

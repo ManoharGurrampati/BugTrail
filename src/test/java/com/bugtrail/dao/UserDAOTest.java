@@ -12,7 +12,7 @@ import com.bugtrail.util.PasswordUtil;
 public class UserDAOTest {
 
 	@Test
-	void userRecordExists() throws SQLException {
+	void userRecordExists() throws SQLException, ClassNotFoundException {
 		String username = "devAdmin";
 		String password = "mani@123";
 
@@ -31,7 +31,7 @@ public class UserDAOTest {
 	}
 	
 	@Test
-	void userRecordNotExists() throws SQLException {
+	void userRecordNotExists() throws SQLException, ClassNotFoundException {
 		String username = "dev ADMIN2";
 		Assertions.assertNull(UserDAO.findByUsername(username));
 	}
