@@ -2,6 +2,8 @@ package com.bugtrail.controller;
 
 import java.io.IOException;
 import java.sql.SQLException;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 import com.bugtrail.dao.UserDAO;
 //import com.bugtrail.enumeration.UserRole;
@@ -17,7 +19,10 @@ import jakarta.servlet.http.HttpServletResponse;
 
 @WebServlet("/login")
 public class LoginController extends HttpServlet {
+
 	private static final long serialVersionUID = 1L;
+
+	private static final Logger LOGGER = Logger.getLogger(LoginController.class.getName());
 
 	protected void doGet(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException {
@@ -53,8 +58,10 @@ public class LoginController extends HttpServlet {
 					dispatcher.forward(request, response);
 				}
 			} catch (SQLException | ClassNotFoundException e) {
-//				Should display the error page where it says something went wrong with us..! please try after sometime.!
-				e.printStackTrace();
+				LOGGER.log(Level.SEVERE, "Database error during login for user", e);
+				response.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
+				dispatcher = request.getRequestDispatcher("/WEB-INF/views/error.jsp");
+				dispatcher.forward(request, response);
 			}
 		}
 	}
