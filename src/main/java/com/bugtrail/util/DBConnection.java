@@ -34,9 +34,11 @@ public class DBConnection {
 
 	}
 
-	public static Connection getConnection() throws SQLException {
+	public static Connection getConnection() throws SQLException, ClassNotFoundException {
 		Connection con = null;
 
+		Class.forName("com.mysql.cj.jdbc.Driver");
+		
 		con = DriverManager.getConnection(URL, USERNAME, PASSWORD);
 
 		return con;
