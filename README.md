@@ -46,3 +46,36 @@ SHOW TABLES;
 ```
 
 You should see all six tables. Then run the project's tests with `mvn test`.
+
+## Database Setup
+
+Run these two scripts, in this order, against your local MySQL server.
+
+1. `database/schema.sql` creates the database and all tables.
+2. `database/seed.sql` inserts four development users, one for each role.
+
+You can run `seed.sql` more than once. Rows that already exist are skipped, so you will not get duplicate errors.
+
+> **Development only.** `seed.sql` creates test accounts that share a known password.
+> Never run it on a real or shared deployment.
+
+### Development accounts
+
+All four accounts use the same password: `mani@123`
+
+| Username | Role | Mail ID |
+|---|---|---|
+| devAdmin | ADMIN | admin@bugtrail.dev |
+| devManager | MANAGER | manager@bugtrail.dev |
+| devDev | DEVELOPER | developer@bugtrail.dev |
+| devTester | TESTER | tester@bugtrail.dev |
+
+Passwords are stored as BCrypt hashes, so these accounts work with the real login screen. Please do not delete these users. Test projects and project members refer to them, so deleting them would break those records.
+
+### Session contract
+
+The logged-in user is kept in the session as a small `SessionUser` object (`com.bugtrail.util`) holding only the username and role.
+
+- Use `SessionUser.getLoginUser(request)` to find out who is logged in. It throws `NotLoggedInException` if nobody is, which usually means the URL is not covered by the access-control filter.
+- Only the login servlet calls the writer method.
+- Never read the session directly and never store the full `User` object or its password in it.
