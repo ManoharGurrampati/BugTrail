@@ -6,9 +6,11 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 
 import com.bugtrail.dao.UserDAO;
+import com.bugtrail.enumeration.UserRole;
 //import com.bugtrail.enumeration.UserRole;
 import com.bugtrail.model.User;
 import com.bugtrail.util.PasswordUtil;
+import com.bugtrail.util.SessionUser;
 
 import jakarta.servlet.RequestDispatcher;
 import jakarta.servlet.ServletException;
@@ -49,8 +51,13 @@ public class LoginController extends HttpServlet {
 				boolean isValid = (user != null) && (PasswordUtil.verifyPassword(password, user.getPassword()));
 
 				if (isValid) {
-					dispatcher = request.getRequestDispatcher("/WEB-INF/views/home.jsp");
-					dispatcher.forward(request, response);
+					UserRole role = user.getRole();
+
+					SessionUser sessionUser = new SessionUser(username, role);
+
+					SessionUser.storeLoginUser(request, sessionUser);
+
+					response.sendRedirect(request.getContextPath() + "/home");
 				} else {
 					dispatcher = request.getRequestDispatcher("/WEB-INF/views/login.jsp");
 					String errorMsg = "Username or Password are incorrect !";

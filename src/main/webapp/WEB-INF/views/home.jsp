@@ -1,12 +1,89 @@
-<%@ page language="java" contentType="text/html; charset=UTF-8"
-	pageEncoding="UTF-8"%>
+<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>BugTrail - home</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BugTrail - Home</title>
+<style>
+  body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #ececec;
+    color: #111;
+  }
+
+  header {
+    background: #111;
+    color: #fff;
+    padding: 18px 30px;
+    font-size: 20px;
+  }
+
+  #banner {
+    box-sizing: border-box;
+    width: 90%;
+    max-width: 900px;
+    margin: 40px auto 20px auto;
+    padding: 30px;
+    background: #d9d9d9;
+    border-radius: 8px;
+  }
+
+  #banner h2 {
+    margin: 0 0 10px 0;
+    font-size: 30px;
+  }
+
+  #banner p {
+    margin: 0;
+    font-size: 16px;
+  }
+
+  #content {
+    box-sizing: border-box;
+    width: 90%;
+    max-width: 900px;
+    margin: 0 auto 40px auto;
+    padding: 30px;
+    background: #fff;
+    border: 1px solid #bbb;
+    border-radius: 8px;
+    font-size: 16px;
+    line-height: 1.5;
+  }
+
+  @media (max-width: 480px) {
+    header {
+      padding: 14px 15px;
+      font-size: 18px;
+    }
+    #banner {
+      margin-top: 20px;
+      padding: 20px;
+    }
+    #banner h2 {
+      font-size: 24px;
+    }
+    #content {
+      padding: 20px;
+    }
+  }
+</style>
 </head>
 <body>
-<h2>Welcome to BugTrail Home page.</h2>
+
+<header>BugTrail - A mini Jira tool</header>
+
+<div id="banner">
+  <h2>Welcome, <c:out value="${username}" /></h2>
+  <p>Role: <c:out value="${role}" /></p>
+</div>
+
+<div id="content">
+  You are logged in. Your projects and bugs will appear here.
+</div>
+
 </body>
 </html>
