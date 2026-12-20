@@ -19,6 +19,27 @@
     color: #fff;
     padding: 18px 30px;
     font-size: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  header form {
+    margin: 0;
+  }
+
+  header button {
+    padding: 8px 18px;
+    background: #fff;
+    color: #111;
+    border: none;
+    border-radius: 4px;
+    font-size: 15px;
+    cursor: pointer;
+  }
+
+  header button:hover {
+    background: #ccc;
   }
 
   #banner {
@@ -74,7 +95,12 @@
 </head>
 <body>
 
-<header>BugTrail - A mini Jira tool</header>
+<header>
+  <span>BugTrail - A mini Jira tool</span>
+  <form action="${pageContext.request.contextPath}/logout" method="post">
+    <button type="submit">Log out</button>
+  </form>
+</header>
 
 <div id="banner">
   <h2>Welcome, <c:out value="${username}" /></h2>
