@@ -11,6 +11,44 @@ import com.bugtrail.util.DBConnection;
 
 public class UserDAO {
 
+//	Insert User Object into Users table.
+	public static boolean insertUserRecord(User user) throws SQLException, ClassNotFoundException {
+		boolean status = false;
+
+		String query = "insert into users (username, fullname, mail_id, password, role) values (?,?,?,?,?)";
+
+		try (Connection con = DBConnection.getConnection(); PreparedStatement stmt = con.prepareStatement(query);) {
+
+			stmt.setString(1, user.getUserName());
+			stmt.setString(2, user.getFullName());
+			stmt.setString(3, user.getMailId());
+			stmt.setString(4, user.getPassword());
+			stmt.setString(5, user.getRole().name());
+
+			int n = stmt.executeUpdate();
+			if (n > 0) {
+				return true;
+			}
+		}
+		return status;
+	}
+
+//	Retrive the record with email_id (Check whether email_id is exists or not).
+	public static boolean existsByEmail(String emailId) throws SQLException, ClassNotFoundException {
+
+		String query = "select username from users where mail_id = ?";
+
+		try (Connection con = DBConnection.getConnection(); PreparedStatement stmt = con.prepareStatement(query);) {
+
+			stmt.setString(1, emailId);
+
+			try (ResultSet set = stmt.executeQuery();) {
+				return set.next();
+			}
+
+		}
+	}
+
 //	Retrive the record with username.
 	public static User findByUsername(String searchUsername) throws SQLException, ClassNotFoundException {
 
