@@ -21,7 +21,7 @@
     background: #111;
     color: #fff;
     padding: 18px 30px;
-    font-size: 20px;
+    font-size: 40px;
   }
 
   /* Everything under the top bar sits in the middle of the screen */
@@ -142,7 +142,7 @@
   /* Tablets and phones: stack them, form first, logo below */
   @media (max-width: 700px) {
     #main {
-      flex-direction: column;
+      flex-direction: column-reverse;
     }
     form, #logoBox {
       flex: none;

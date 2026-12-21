@@ -18,7 +18,7 @@
     background: #111;
     color: #fff;
     padding: 18px 30px;
-    font-size: 20px;
+    font-size: 40px;
     display: flex;
     justify-content: space-between;
     align-items: center;
