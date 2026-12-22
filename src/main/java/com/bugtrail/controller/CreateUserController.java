@@ -11,7 +11,6 @@ import com.bugtrail.enumeration.UserRole;
 import com.bugtrail.model.User;
 import com.bugtrail.util.PasswordUtil;
 
-import jakarta.servlet.RequestDispatcher;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;

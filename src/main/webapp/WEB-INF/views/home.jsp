@@ -20,12 +20,19 @@ header {
 	color: #fff;
 	padding: 18px 30px;
 	font-size: 30px;
-	display: flex;
-	justify-content: space-between;
+	display: grid;
+	grid-template-columns: 1fr auto 1fr;
 	align-items: center;
+	text-align: center;
+}
+
+header span {
+	grid-column: 2;
 }
 
 header form {
+	grid-column: 3;
+	justify-self: end;
 	margin: 0;
 }
 
@@ -64,7 +71,7 @@ header button:hover {
 }
 
 .btn {
-	margin-top : 10px;
+	margin-top: 10px;
 	display: inline-block;
 	padding: 10px 18px;
 	background: #111;
@@ -88,6 +95,17 @@ header button:hover {
 	border-radius: 8px;
 	font-size: 16px;
 	line-height: 1.5;
+}
+
+@media ( max-width : 700px) {
+	header {
+		grid-template-columns: 1fr;
+		gap: 10px;
+	}
+	header span, header form {
+		grid-column: 1;
+		justify-self: center;
+	}
 }
 
 @media ( max-width : 480px) {
@@ -130,6 +148,11 @@ header button:hover {
 			<a class="btn"
 				href="${pageContext.request.contextPath}/admin/users/create">Create
 				user</a>
+		</c:if>
+		<c:if test="${role == 'MANAGER'}">
+			<a class="btn"
+				href="${pageContext.request.contextPath}/manager/create-project">Create
+				Project</a>
 		</c:if>
 	</div>
 

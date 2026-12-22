@@ -10,6 +10,11 @@ public class Project {
 		this.projectName = projectName;
 		this.projectDesc = projectDesc;
 	}
+	
+	public Project( String projectName, String projectDesc) {
+		this.projectName = projectName;
+		this.projectDesc = projectDesc;
+	}
 
 	public Project() {
 
