@@ -23,6 +23,7 @@ body {
 header {
 	background: #111;
 	color: #fff;
+	text-align: center;
 	padding: 18px 30px;
 	font-size: 30px;
 }

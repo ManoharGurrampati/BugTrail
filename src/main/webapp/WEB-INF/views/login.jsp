@@ -22,6 +22,7 @@
     color: #fff;
     padding: 18px 30px;
     font-size: 30px;
+    text-align: center;
   }
 
   /* Everything under the top bar sits in the middle of the screen */

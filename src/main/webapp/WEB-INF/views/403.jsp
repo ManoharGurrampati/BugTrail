@@ -17,6 +17,7 @@ body {
 header {
 	background: #111;
 	color: #fff;
+	text-align: center;
 	padding: 18px 30px;
 	font-size: 30px;
 }
@@ -80,7 +81,7 @@ header {
 		<h2>Access denied</h2>
 		<p>You don't have permission to view this page. If you think you
 			should have access, contact your administrator.</p>
-		<a href="./home">Back to home</a>
+		<a href="${pageContext.request.contextPath}/home">Back to home</a>
 	</div>
 
 </body>
