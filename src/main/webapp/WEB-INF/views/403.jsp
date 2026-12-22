@@ -18,7 +18,7 @@ header {
 	background: #111;
 	color: #fff;
 	padding: 18px 30px;
-	font-size: 20px;
+	font-size: 30px;
 }
 
 #box {

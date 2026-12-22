@@ -29,10 +29,22 @@ public class UserDAOTest {
 		Assertions.assertTrue(PasswordUtil.verifyPassword(password, hashedPassword));
 
 	}
-	
+
 	@Test
 	void userRecordNotExists() throws SQLException, ClassNotFoundException {
 		String username = "dev ADMIN2";
 		Assertions.assertNull(UserDAO.findByUsername(username));
+	}
+
+	@Test
+	void existingEmail() throws SQLException, ClassNotFoundException {
+		String email = "admin@bugtrail.dev";
+		Assertions.assertTrue(UserDAO.existsByEmail(email));
+	}
+
+	@Test
+	void unknownEmail() throws SQLException, ClassNotFoundException {
+		String email = "nobody@bugtrail.dev";
+		Assertions.assertFalse(UserDAO.existsByEmail(email));
 	}
 }
