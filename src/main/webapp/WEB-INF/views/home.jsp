@@ -153,6 +153,9 @@ header button:hover {
 			<a class="btn"
 				href="${pageContext.request.contextPath}/manager/create-project">Create
 				Project</a>
+			
+				<a class="btn"
+				href="${pageContext.request.contextPath}/manager/add-member">Add Member</a>
 		</c:if>
 	</div>
 

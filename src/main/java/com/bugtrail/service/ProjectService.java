@@ -26,4 +26,10 @@ public class ProjectService {
 
 	}
 
+	public static void addMember(int projectId, String username) throws ClassNotFoundException, SQLException {
+		try (Connection con = DBConnection.getConnection()) {
+			ProjectDAO.insertUserProject(username, projectId, con);
+		}
+	}
+
 }
