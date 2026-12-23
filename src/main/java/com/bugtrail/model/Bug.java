@@ -25,6 +25,14 @@ public class Bug {
 		this.reporter = reporter;
 	}
 
+	public Bug(int projectId, String title, String bugDesc, BugPriority priority, String reporter) {
+		this.projectId = projectId;
+		this.title = title;
+		this.bugDesc = bugDesc;
+		this.priority = priority;
+		this.reporter = reporter;
+	}
+
 	public Bug() {
 	}
 
