@@ -57,6 +57,11 @@ public class User {
 		this.role = role;
 	}
 
+	public User(String userName, UserRole role) {
+		this.userName = userName;
+		this.role = role;
+	}
+
 	public User() {
 
 	}
