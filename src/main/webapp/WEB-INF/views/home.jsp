@@ -157,6 +157,10 @@ header button:hover {
 				<a class="btn"
 				href="${pageContext.request.contextPath}/manager/add-member">Add Member</a>
 		</c:if>
+		<c:if test="${role == 'TESTER'}">
+			<a class="btn"
+				href="${pageContext.request.contextPath}/tester/report-bug">Report Bug</a>
+		</c:if>
 	</div>
 
 	<div id="content">You are logged in. Your projects and bugs will
