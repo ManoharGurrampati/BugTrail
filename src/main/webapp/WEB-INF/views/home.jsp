@@ -161,6 +161,9 @@ header button:hover {
 			<a class="btn"
 				href="${pageContext.request.contextPath}/tester/report-bug">Report Bug</a>
 		</c:if>
+		
+		<a class="btn"
+				href="${pageContext.request.contextPath}/bugs">Bug List</a>
 	</div>
 
 	<div id="content">You are logged in. Your projects and bugs will
