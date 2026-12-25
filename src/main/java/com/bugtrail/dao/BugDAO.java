@@ -77,4 +77,25 @@ public class BugDAO {
 		}
 		return list;
 	}
+
+	public static BugSummary findById(int bugId) throws SQLException, ClassNotFoundException {
+		String query = "select b.bug_id, b.project_id, b.title, bs.status, bs.assigned_to "
+		        + "from bugs as b join bug_status_history as bs "
+		        + "on b.bug_id = bs.bug_id where b.bug_id = ? and bs.serial_no = "
+		        + "(select max(serial_no) from bug_status_history where bug_id = b.bug_id)";
+
+		try (Connection con = DBConnection.getConnection(); PreparedStatement stmt = con.prepareStatement(query)) {
+			stmt.setInt(1, bugId);
+
+			try (ResultSet set = stmt.executeQuery()) {
+				if (set.next()) {
+
+					return new BugSummary(set.getInt("bug_id"), set.getInt("project_id"), set.getString("title"),
+							BugStatus.valueOf(set.getString("status")), set.getString("assigned_to"));
+				}
+			}
+		}
+		return null;
+	}
+
 }

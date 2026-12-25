@@ -4,6 +4,7 @@ import com.bugtrail.enumeration.BugPriority;
 import com.bugtrail.enumeration.BugStatus;
 
 public class BugSummary {
+	private int projectId;
 	private int bugId;
 	private String title;
 	private BugPriority priority;
@@ -14,6 +15,20 @@ public class BugSummary {
 		this.bugId = bugId;
 		this.title = title;
 		this.priority = priority;
+		this.status = status;
+		this.assignedTo = assignedTo;
+	}
+
+	public BugSummary(int projectId, BugStatus status, String assignedTo) {
+		this.projectId = projectId;
+		this.status = status;
+		this.assignedTo = assignedTo;
+	}
+
+	public BugSummary(int bugId, int projectId, String title, BugStatus status, String assignedTo) {
+		this.bugId = bugId;
+		this.projectId = projectId;
+		this.title = title;
 		this.status = status;
 		this.assignedTo = assignedTo;
 	}
@@ -40,6 +55,14 @@ public class BugSummary {
 
 	public String getAssignedTo() {
 		return assignedTo;
+	}
+
+	public int getProjectId() {
+		return projectId;
+	}
+
+	public void setProjectId(int projectId) {
+		this.projectId = projectId;
 	}
 
 }

@@ -42,6 +42,7 @@ public class BugListServlet extends HttpServlet {
 			log("Loading bug list failed", e);
 			request.setAttribute("error", "Something went wrong!");
 		}
+		request.setAttribute("sessionRole", SessionUser.getLoginUser(request).getRole().name());
 		request.getRequestDispatcher("/WEB-INF/views/bug-list.jsp").forward(request, response);
 	}
 

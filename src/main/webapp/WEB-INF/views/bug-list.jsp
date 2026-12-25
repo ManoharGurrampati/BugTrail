@@ -117,8 +117,8 @@ a {
 		</p>
 
 		<form action="${pageContext.request.contextPath}/bugs" method="get">
-			<label for="projectId">Project</label> 
-			<select id="projectId" name="projectId" required>
+			<label for="projectId">Project</label> <select id="projectId"
+				name="projectId" required>
 				<option value="">Select a project</option>
 				<c:forEach var="p" items="${projects}">
 					<option value="${p.projectId}"
@@ -147,7 +147,13 @@ a {
 							</tr>
 							<c:forEach var="bug" items="${bugs}">
 								<tr>
-									<td>${bug.bugId}</td>
+									<td><c:choose>
+											<c:when test="${sessionRole == 'MANAGER'}">
+												<a
+													href="${pageContext.request.contextPath}/manager/assign-bug?bugId=${bug.bugId}">${bug.bugId}</a>
+											</c:when>
+											<c:otherwise>${bug.bugId}</c:otherwise>
+										</c:choose></td>
 									<td><c:out value="${bug.title}" /></td>
 									<td>${bug.priority}</td>
 									<td>${bug.status}</td>
