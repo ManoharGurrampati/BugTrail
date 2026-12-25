@@ -101,4 +101,23 @@ public class ProjectDAO {
 
 		}
 	}
+
+	public static List<String> findDevelopers(int projectId) throws SQLException, ClassNotFoundException {
+		List<String> list = new ArrayList<>();
+		
+		String query = "select u.username from users as u "
+		        + "join users_projects as up on u.username = up.username "
+		        + "where up.project_id = ? and u.role = 'DEVELOPER'";
+		try (Connection con = DBConnection.getConnection(); PreparedStatement stmt = con.prepareStatement(query)) {
+			stmt.setInt(1, projectId);
+
+			try (ResultSet set = stmt.executeQuery()) {
+				while(set.next()) {
+					list.add(set.getString(1));
+				}
+			}
+		}
+
+		return list;
+	}
 }
