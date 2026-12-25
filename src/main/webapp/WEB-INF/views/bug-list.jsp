@@ -156,7 +156,14 @@ a {
 										</c:choose></td>
 									<td><c:out value="${bug.title}" /></td>
 									<td>${bug.priority}</td>
-									<td>${bug.status}</td>
+									<td><c:choose>
+											<c:when
+												test="${sessionRole == 'DEVELOPER' || sessionRole == 'TESTER'}">
+												<a
+													href="${pageContext.request.contextPath}/bugs/update-status?bugId=${bug.bugId}">${bug.status}</a>
+											</c:when>
+											<c:otherwise>${bug.status}</c:otherwise>
+										</c:choose></td>
 									<td><c:out value="${bug.assignedTo}" default="Unassigned" /></td>
 								</tr>
 							</c:forEach>
