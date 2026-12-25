@@ -5,9 +5,14 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
+import java.util.ArrayList;
+import java.util.List;
 
+import com.bugtrail.enumeration.BugPriority;
 import com.bugtrail.enumeration.BugStatus;
 import com.bugtrail.model.Bug;
+import com.bugtrail.model.BugSummary;
+import com.bugtrail.util.DBConnection;
 
 public class BugDAO {
 	public static int insertBug(Bug bug, Connection con) throws SQLException {
@@ -41,11 +46,35 @@ public class BugDAO {
 			stmt.setString(2, String.valueOf(status));
 			stmt.setString(3, assignedTo);
 			stmt.setString(4, changedBy);
-			
+
 			if (stmt.executeUpdate() == 0) {
-				 throw new SQLException("Adding the bug to the history_table failed");
+				throw new SQLException("Adding the bug to the history_table failed");
 			}
 		}
+	}
 
+	public static List<BugSummary> findByProject(int projectId) throws ClassNotFoundException, SQLException {
+		String query = "select b.bug_id, b.title, b.priority, bs.status, bs.assigned_to "
+				+ "from bugs as b join bug_status_history as bs on b.bug_id = bs.bug_id "
+				+ "where b.project_id = ? and bs.serial_no = "
+				+ "(select max(serial_no) from bug_status_history where bug_id = 1)";
+
+		List<BugSummary> list = new ArrayList<BugSummary>();
+
+		try (Connection con = DBConnection.getConnection(); PreparedStatement stmt = con.prepareStatement(query);) {
+			stmt.setInt(1, projectId);
+
+			try (ResultSet set = stmt.executeQuery()) {
+				while (set.next()) {
+					int bugId = set.getInt(1);
+					String title = set.getString(2);
+					BugPriority priority = BugPriority.valueOf(set.getString(3));
+					BugStatus status = BugStatus.valueOf(set.getString(4));
+					String username = set.getString(5);
+					list.add(new BugSummary(bugId, title, priority, status, username));
+				}
+			}
+		}
+		return list;
 	}
 }
