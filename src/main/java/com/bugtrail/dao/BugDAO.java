@@ -57,7 +57,7 @@ public class BugDAO {
 		String query = "select b.bug_id, b.title, b.priority, bs.status, bs.assigned_to "
 				+ "from bugs as b join bug_status_history as bs on b.bug_id = bs.bug_id "
 				+ "where b.project_id = ? and bs.serial_no = "
-				+ "(select max(serial_no) from bug_status_history where bug_id = 1)";
+				+ "(select max(serial_no) from bug_status_history where bug_id = b.bug_id)";
 
 		List<BugSummary> list = new ArrayList<BugSummary>();
 

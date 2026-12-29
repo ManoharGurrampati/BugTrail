@@ -49,7 +49,7 @@ primary key (serial_no),
 foreign key(bug_id) references bugs(bug_id) on update cascade,
 foreign key(assigned_to) references users(username) on update cascade,
 foreign key(changed_by) references users(username) on update cascade
-);
+) /*T![auto_id_cache] AUTO_ID_CACHE 1 */;
 
 
 Create table comments (
